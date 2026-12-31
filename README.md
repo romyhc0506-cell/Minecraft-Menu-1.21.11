@@ -3,13 +3,13 @@
 A small client-side Fabric mod that refreshes the vanilla Minecraft Java title screen.
 
 ## Features
-- Animated pixel-art night lake background with stars, moon, forest silhouettes and moving reflections.
+- Uses the supplied Minecraft countryside sunrise screenshot as the full-screen title background.
 - Keeps the vanilla Minecraft logo and standard Singleplayer / Multiplayer / Options controls.
 - Hides the Minecraft Realms title-screen button.
 - Changes the Quit button label to **«Хочешь ливнуть?»** while keeping its vanilla quit action.
 - Restricts the vanilla language picker to **Русский** and **English**.
 
-The mod does not replace Minecraft assets or distribute game files. It changes only the client title-screen presentation.
+The title background image is bundled locally in the mod, so no network connection is needed while playing. The mod does not replace Minecraft assets or distribute game files. It changes only the client title-screen presentation.
 
 ## Compatibility
 - Minecraft Java Edition 1.21.11
