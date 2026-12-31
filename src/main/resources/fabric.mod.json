@@ -3,7 +3,7 @@
   "id": "minecraftmenu",
   "version": "${version}",
   "name": "Minecraft Menu",
-  "description": "Animated night-lake title screen for Minecraft 1.21.11.",
+  "description": "Sunrise countryside background for the Minecraft 1.21.11 title screen.",
   "environment": "client",
   "mixins": [
     "minecraftmenu.mixins.json"
