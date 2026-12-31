@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "minecraftmenu",
+  "version": "${version}",
+  "name": "Minecraft Menu",
+  "description": "Animated night-lake title screen for Minecraft 1.21.11.",
+  "environment": "client",
+  "mixins": [
+    "minecraftmenu.mixins.json"
+  ],
+  "entrypoints": {
+    "client": [
+      "dev.romy.menu.MenuMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "1.21.11",
+    "fabric-api": ">=0.141.7",
+    "java": ">=21"
+  }
+}
