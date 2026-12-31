@@ -3,7 +3,7 @@
   "id": "minecraftmenu",
   "version": "${version}",
   "name": "Minecraft Menu",
-  "description": "Sunrise countryside background for the Minecraft 1.21.11 title screen.",
+  "description": "Sunrise background for the Minecraft 1.21.11 title, world selection, multiplayer and options screens.",
   "environment": "client",
   "mixins": [
     "minecraftmenu.mixins.json"
