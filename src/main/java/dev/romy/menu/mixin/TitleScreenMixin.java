@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Locale;
@@ -47,8 +47,8 @@ public abstract class TitleScreenMixin {
     )
     private void minecraftmenu$drawAnimatedBackground(DrawContext context, int mouseX, int mouseY,
                                                         float deltaTicks, CallbackInfo ci) {
-        MenuBackdrop.render(context, ((TitleScreen) (Object) this).width,
-                ((TitleScreen) (Object) this).height);
+        TitleScreen screen = (TitleScreen) (Object) this;
+        MenuBackdrop.render(context, screen.width, screen.height);
         ci.cancel();
     }
 
@@ -60,14 +60,39 @@ public abstract class TitleScreenMixin {
 
     @Inject(method = "init", at = @At("TAIL"))
     private void minecraftmenu$adjustTitleButtons(CallbackInfo ci) {
-        for (Element element : ((ParentElement) (Object) this).children()) {
+        ParentElement parent = (ParentElement) (Object) this;
+        ButtonWidget multiplayer = null;
+
+        // Hide Realms, keep the vanilla quit action, and find the lower of
+        // the two main menu buttons so the utility row can sit just beneath it.
+        for (Element element : parent.children()) {
             if (!(element instanceof ButtonWidget button)) continue;
 
             String label = button.getMessage().getString().toLowerCase(Locale.ROOT);
             if (label.contains("realms")) {
                 button.visible = false;
-            } else if (label.contains("quit") || label.contains("выйти")) {
+                continue;
+            }
+
+            if (label.contains("quit") || label.contains("выйти")) {
                 button.setMessage(Text.literal("Хочешь ливнуть?").formatted(Formatting.RED));
+            }
+
+            if (label.contains("multiplayer") || label.contains("сетевая игра")) {
+                multiplayer = button;
+            }
+        }
+
+        if (multiplayer == null) return;
+
+        int compactRowY = multiplayer.getY() + multiplayer.getHeight() + 13;
+        for (Element element : parent.children()) {
+            if (!(element instanceof ButtonWidget button) || !button.visible) continue;
+            if (button == multiplayer) continue;
+
+            // Language, Options, Quit and Accessibility are the bottom utility row.
+            if (button.getY() > multiplayer.getY()) {
+                button.setPosition(button.getX(), compactRowY);
             }
         }
     }
