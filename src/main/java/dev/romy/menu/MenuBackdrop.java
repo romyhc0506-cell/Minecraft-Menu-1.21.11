@@ -4,12 +4,15 @@ import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.Identifier;
 
-/** Draws the user-provided panorama as the complete title-screen background. */
+/**
+ * Draws the supplied sunrise countryside image as the title-screen background.
+ * The former generated lake/sky scene is fully replaced by this texture.
+ */
 public final class MenuBackdrop {
     private static final Identifier BACKGROUND =
             Identifier.of("minecraftmenu", "textures/gui/title_background.jpg");
-    private static final int TEXTURE_WIDTH = 512;
-    private static final int TEXTURE_HEIGHT = 288;
+    private static final int TEXTURE_WIDTH = 384;
+    private static final int TEXTURE_HEIGHT = 216;
 
     private MenuBackdrop() {
     }
@@ -17,8 +20,7 @@ public final class MenuBackdrop {
     public static void render(DrawContext context, int width, int height) {
         if (width <= 0 || height <= 0) return;
 
-        // Draw the supplied full-frame image across the entire title screen.
-        // The image is 16:9, matching the usual Minecraft window aspect ratio.
+        // One full-window draw: no old lake, stars, water bands or overlays remain.
         context.drawTexture(
                 RenderPipelines.GUI_TEXTURED,
                 BACKGROUND,
