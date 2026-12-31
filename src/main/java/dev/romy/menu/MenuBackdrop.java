@@ -8,8 +8,8 @@ import net.minecraft.util.Identifier;
 public final class MenuBackdrop {
     private static final Identifier BACKGROUND =
             Identifier.of("minecraftmenu", "textures/gui/title_background.png");
-    private static final int TEXTURE_WIDTH = 512;
-    private static final int TEXTURE_HEIGHT = 288;
+    private static final int TEXTURE_WIDTH = 192;
+    private static final int TEXTURE_HEIGHT = 108;
 
     private MenuBackdrop() {
     }
